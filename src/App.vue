@@ -6,14 +6,12 @@ import { useAuthStore } from "./stores/auth";
 const authStore = useAuthStore();
 
 onMounted(() => {
-  authStore.init();
+    authStore.init();
 });
 </script>
 
 <template>
-  <div>
     <RouterView />
-  </div>
 </template>
 
 <style>

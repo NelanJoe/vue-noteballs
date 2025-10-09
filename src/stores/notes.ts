@@ -3,15 +3,14 @@ import { defineStore } from "pinia";
 import {
   addDoc,
   collection,
-  type CollectionReference,
   deleteDoc,
   doc,
   onSnapshot,
   orderBy,
-  type Query,
   query,
   updateDoc,
 } from "firebase/firestore";
+import type { CollectionReference, Query } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import type { Note } from "../types";
 import { useAuthStore } from "./auth";
@@ -30,12 +29,12 @@ export const useNotesStore = defineStore("notes", () => {
   const totalNotesCount = computed(() => notes.value.length);
 
   const totalCharactersCount = computed(() =>
-    notes.value.reduce((acc, note) => acc + note.content.length, 0)
+    notes.value.reduce((acc, note) => acc + note.content.length, 0),
   );
 
   const getNoteContent = computed(
     () => (noteId: string) =>
-      notes.value.find((note) => note.id === noteId)?.content
+      notes.value.find((note) => note.id === noteId)?.content,
   );
 
   const init = () => {
