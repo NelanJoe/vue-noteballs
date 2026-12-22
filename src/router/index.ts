@@ -1,33 +1,28 @@
 import { createRouter, createWebHistory } from "vue-router";
-import { useAuthStore } from "../stores/auth";
-import ViewNotes from "../views/ViewNotes.vue";
-import ViewEditNote from "../views/ViewEditNote.vue";
-import ViewStats from "../views/ViewStats.vue";
-import ViewAuth from "../views/ViewAuth.vue";
 
 const routes = [
   {
     path: "/",
     name: "notes",
-    component: ViewNotes,
+    component: () => import("../views/ViewNotes.vue"),
     meta: { requiresAuth: true },
   },
   {
     path: "/editNote/:id",
     name: "editNote",
-    component: ViewEditNote,
+    component: () => import("../views/ViewEditNote.vue"),
     meta: { requiresAuth: true },
   },
   {
     path: "/stats",
     name: "stats",
-    component: ViewStats,
+    component: () => import("../views/ViewStats.vue"),
     meta: { requiresAuth: true },
   },
   {
     path: "/auth",
     name: "auth",
-    component: ViewAuth,
+    component: () => import("../views/ViewAuth.vue"),
   },
 ];
 
@@ -36,14 +31,19 @@ const router = createRouter({
   routes,
 });
 
-router.beforeEach((to, _from, next) => {
+router.beforeEach(async (to) => {
+  if (!to.meta.requiresAuth) {
+    return true;
+  }
+
+  const { useAuthStore } = await import("../stores/auth");
   const authStore = useAuthStore();
 
-  if (to.meta.requiresAuth && !authStore.user) {
-    next({ name: "auth" });
-  } else {
-    next();
+  if (!authStore.user) {
+    return { name: "auth" };
   }
+
+  return true;
 });
 
 export default router;
