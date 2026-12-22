@@ -45,12 +45,12 @@ onMounted(() => {
           </div>
           <p class="py-5">Are you sure you want to delete this note?</p>
           <div class="buttons is-flex is-justify-content-flex-end">
-            <button class="button is-small" @click="closeModal">Cancel</button>
+            <button class="button is-small" @click="closeModal">No</button>
             <button
               class="button is-small is-danger"
               @click="notesStore.deleteNote(noteId)"
             >
-              Delete
+              Yes
             </button>
           </div>
         </div>

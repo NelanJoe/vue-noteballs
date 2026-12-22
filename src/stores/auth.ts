@@ -43,7 +43,7 @@ export const useAuthStore = defineStore("auth", () => {
       await createUserWithEmailAndPassword(
         auth,
         credentials.email,
-        credentials.password
+        credentials.password,
       );
     } catch (error) {
       console.error(error);
@@ -58,7 +58,7 @@ export const useAuthStore = defineStore("auth", () => {
       await signInWithEmailAndPassword(
         auth,
         credentials.email,
-        credentials.password
+        credentials.password,
       );
     } catch (error) {
       console.error(error);

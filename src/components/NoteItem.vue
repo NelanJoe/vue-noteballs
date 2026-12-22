@@ -45,7 +45,12 @@ const modals = reactive({
       >
         Edit
       </RouterLink>
-      <a @click="modals.deleteNote = true" class="card-footer-item">Delete</a>
+      <a
+        @click="modals.deleteNote = true"
+        class="card-footer-item has-text-danger"
+      >
+        Delete
+      </a>
     </footer>
     <ModalDeleteNote
       v-if="modals.deleteNote"
