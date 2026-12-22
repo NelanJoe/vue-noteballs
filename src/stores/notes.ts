@@ -11,7 +11,7 @@ import {
   updateDoc,
 } from "firebase/firestore";
 import type { CollectionReference, Query } from "firebase/firestore";
-import { db } from "../lib/firebase";
+import { db } from "../lib/firebase-firestore";
 import type { Note } from "../types";
 import { useAuthStore } from "./auth";
 

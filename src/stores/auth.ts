@@ -7,29 +7,31 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
-import { auth } from "../lib/firebase";
+import { auth } from "../lib/firebase-auth";
 import type { User } from "../types";
-import { useNotesStore } from "./notes";
 
 export const useAuthStore = defineStore("auth", () => {
   const router = useRouter();
 
   const user = ref<User | null>(null);
 
-  const notesStore = useNotesStore();
+  let clearNotes: (() => void) | undefined;
 
   const init = async () => {
-    onAuthStateChanged(auth, (currentUser) => {
+    onAuthStateChanged(auth, async (currentUser) => {
       if (currentUser) {
         user.value = {
           id: currentUser.uid,
           email: currentUser.email,
         };
+        const { useNotesStore } = await import("./notes");
+        const notesStore = useNotesStore();
+        clearNotes = notesStore.clearNotes;
         notesStore.init();
         router.push({ name: "notes" });
       } else {
         user.value = null;
-        notesStore.clearNotes();
+        clearNotes?.();
         router.push({ name: "auth", replace: true });
       }
     });
